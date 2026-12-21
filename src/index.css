@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #06070d;
+  --surface: #0c0f1a;
+  --surface-elevated: #121626;
+  --surface-hover: #171c30;
+  --hairline: rgba(148, 163, 184, 0.12);
+  --hairline-strong: rgba(148, 163, 184, 0.22);
+  --accent-purple: #8b5cf6;
+  --accent-violet: #a78bfa;
+  --accent-blue: #3b82f6;
+  --accent-sky: #60a5fa;
+  --text-primary: #eef0f8;
+  --text-secondary: #a1a9c2;
+  --text-muted: #6e7794;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom sleek dark scrollbar */
+.liz-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.liz-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.liz-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.16);
+  border-radius: 9999px;
+}
+
+.liz-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.42);
+}
+
+/* Animations — compositor properties only (transform, opacity, filter) */
+@keyframes lizMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lizFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lizRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lizOrbBreath {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes lizSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lizWaveBar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lizCursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes lizBackdropDrift {
+  0%,
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, 1%, 0);
+  }
+}
+
+.animate-liz-message {
+  animation: lizMessageIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-liz-fade {
+  animation: lizFadeIn 0.22s ease-out forwards;
+}
+
+.animate-liz-rise {
+  animation: lizRiseIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-liz-orb {
+  animation: lizOrbBreath 5.2s ease-in-out infinite;
+}
+
+.animate-liz-spin-slow {
+  animation: lizSpinSlow 24s linear infinite;
+}
+
+.animate-liz-backdrop {
+  animation: lizBackdropDrift 20s ease-in-out infinite;
+}
+
+.animate-liz-cursor {
+  animation: lizCursorBlink 0.9s steps(1, end) infinite;
+}
+
+.liz-wave-bar {
+  transform-origin: center;
+  animation: lizWaveBar 1.05s ease-in-out infinite;
+}
+
+/* Signature ambient glow helpers */
+.liz-glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.34),
+    0 0 28px -8px rgba(139, 92, 246, 0.48),
+    0 0 42px -14px rgba(59, 130, 246, 0.42);
+}
+
+.liz-glow-soft {
+  box-shadow:
+    0 12px 38px -18px rgba(139, 92, 246, 0.45),
+    0 6px 24px -14px rgba(59, 130, 246, 0.35);
+}
+
+.liz-text-gradient {
+  background: linear-gradient(135deg, #c4b5fd 0%, #818cf8 45%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Balance display headlines */
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-liz-message,
+  .animate-liz-fade,
+  .animate-liz-rise,
+  .animate-liz-orb,
+  .animate-liz-spin-slow,
+  .animate-liz-backdrop,
+  .animate-liz-cursor,
+  .liz-wave-bar {
+    animation: none !important;
+  }
+}

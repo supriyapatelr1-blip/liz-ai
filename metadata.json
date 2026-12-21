@@ -1,0 +1,6 @@
+{
+  "name": "LIZ AI",
+  "description": "A dark futuristic AI assistant interface with glowing purple and blue accents, voice input, and local message history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
